@@ -13,9 +13,6 @@ export default function Nav() {
           <span className="font-display text-lg font-bold tracking-tight text-steel-100">
             S<span className="text-cyanx-500">2</span>C
           </span>
-          <span className="font-display text-base font-semibold tracking-tight text-steel-100">
-            Ruben V. Feliu
-          </span>
           <span className="hidden font-mono text-[10px] uppercase tracking-wider2 text-steel-400 md:inline">
             Source to Compute
           </span>
