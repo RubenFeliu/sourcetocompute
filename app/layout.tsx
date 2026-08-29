@@ -11,7 +11,7 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Ruben V. Feliu — AI Data Center Power Infrastructure",
+  title: "S2C · Source to Compute — Ruben V. Feliu | AI Data Center Power Infrastructure",
   description:
     "Integrated strategy, engineering, controls, cybersecurity, program delivery and operational readiness for next-generation AI infrastructure. From energy source to compute.",
 };
