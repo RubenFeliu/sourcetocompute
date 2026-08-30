@@ -11,9 +11,26 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://sourcetocompute.com"),
   title: "S2C · Source to Compute — Ruben V. Feliu | AI Data Center Power Infrastructure",
   description:
     "Integrated strategy, engineering, controls, cybersecurity, program delivery and operational readiness for next-generation AI infrastructure. From energy source to compute.",
+  openGraph: {
+    title: "S2C · Source to Compute",
+    description:
+      "AI data center power infrastructure advisory — from energy source to compute.",
+    url: "https://sourcetocompute.com",
+    siteName: "S2C · Source to Compute",
+    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "S2C · Source to Compute",
+    description:
+      "AI data center power infrastructure advisory — from energy source to compute.",
+    images: ["/og-image.png"],
+  },
 };
 
 export default function RootLayout({
