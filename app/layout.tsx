@@ -42,6 +42,32 @@ export default function RootLayout({
         className={`${inter.variable} ${grotesk.variable} ${mono.variable} bg-ink-950 text-steel-100 font-sans antialiased`}
       >
         {children}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+(function () {
+  try {
+    if (location.hostname === "localhost" || location.hostname === "127.0.0.1") return;
+    if (sessionStorage.getItem("s2c_ping")) return;
+    sessionStorage.setItem("s2c_ping", "1");
+    fetch("https://ipapi.co/json/")
+      .then(function (r) { return r.json(); })
+      .then(function (g) {
+        var loc = [g.city, g.region, g.country_name].filter(Boolean).join(", ") || "Unknown location";
+        var dev = /Mobi|Android/i.test(navigator.userAgent) ? "mobile" : "desktop";
+        var ref = document.referrer ? " · via " + new URL(document.referrer).hostname : "";
+        fetch("https://ntfy.sh/s2c-visits-f78d862f37fb", {
+          method: "POST",
+          headers: { Title: "S2C site visitor", Tags: "globe_with_meridians" },
+          body: loc + " · " + dev + ref,
+        });
+      })
+      .catch(function () {});
+  } catch (e) {}
+})();
+`,
+          }}
+        />
       </body>
     </html>
   );
