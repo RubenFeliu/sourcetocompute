@@ -7,6 +7,8 @@ import { Check, Copy, Send, X } from "lucide-react";
 const INBOX = "ruben@sourcetocompute.com";
 const ENDPOINT = `https://formsubmit.co/ajax/${INBOX}`;
 const NTFY = "https://ntfy.sh/s2c-visits-f78d862f37fb";
+// Paste a free Web3Forms access key here to make it the delivery provider.
+const W3F_KEY = "";
 
 type Ctx = { open: (subject?: string) => void };
 const ContactCtx = createContext<Ctx>({ open: () => {} });
@@ -19,6 +21,7 @@ export function ContactProvider({ children }: { children: React.ReactNode }) {
   const [subject, setSubject] = useState("");
   const [state, setState] = useState<State>("idle");
   const [copied, setCopied] = useState(false);
+  const [mailto, setMailto] = useState(`mailto:${INBOX}`);
   const first = useRef<HTMLInputElement>(null);
   const opener = useRef<HTMLElement | null>(null);
 
@@ -48,29 +51,23 @@ export function ContactProvider({ children }: { children: React.ReactNode }) {
     const f = new FormData(e.currentTarget);
     if (f.get("_honey")) { setState("sent"); return; } // bot trap
     setState("sending");
-    const subj = String(f.get("subject") || "Website inquiry");
+    const v = (k: string) => String(f.get(k) || "").trim();
+    const subj = v("subject") || "Website inquiry";
+    const fields = { name: v("name"), company: v("company") || "—", email: v("email"), phone: v("phone"), subject: subj, message: v("message") || "—" };
+    // kept so the fallback can hand the same details to the visitor's own email app
+    setMailto(`mailto:${INBOX}?subject=${encodeURIComponent("S2C website · " + subj)}&body=${encodeURIComponent(
+      `Name: ${fields.name}\nCompany: ${fields.company}\nEmail: ${fields.email}\nPhone: ${fields.phone}\n\n${fields.message}`)}`);
+    const post = (url: string, body: Record<string, string>) =>
+      fetch(url, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) })
+        .then(async (r) => { const j = await r.json().catch(() => ({})); if (!r.ok || String(j.success) === "false") throw new Error("send failed"); });
+    const ping = (text: string) => fetch(NTFY, { method: "POST", headers: { Title: "S2C contact form", Tags: "envelope" }, body: text }).catch(() => {});
     try {
-      const r = await fetch(ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          _subject: `S2C website · ${subj}`,
-          _template: "table",
-          _captcha: "false",
-          name: f.get("name"),
-          company: f.get("company") || "—",
-          email: f.get("email"),
-          phone: f.get("phone"),
-          subject: subj,
-          message: f.get("message") || "—",
-        }),
-      });
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok || String(j.success) === "false") throw new Error("send failed");
-      // phone ping without any personal data — the details are in the inbox
-      fetch(NTFY, { method: "POST", headers: { Title: "S2C contact form", Tags: "envelope" }, body: `New request: ${subj}. Check your inbox.` }).catch(() => {});
+      if (W3F_KEY) await post("https://api.web3forms.com/submit", { ...fields, access_key: W3F_KEY, from_name: "S2C website", subject: `S2C website · ${subj}` });
+      else await post(ENDPOINT, { _subject: `S2C website · ${subj}`, _template: "table", _captcha: "false", ...fields });
+      ping(`New request: ${subj}. Check your inbox.`); // no personal data on the phone ping
       setState("sent");
     } catch {
+      ping(`A visitor tried to send "${subj}" but delivery failed. They were offered email instead.`);
       setState("error");
     }
   }
@@ -144,8 +141,9 @@ export function ContactProvider({ children }: { children: React.ReactNode }) {
 
                   {state === "error" && (
                     <div className="mt-4 rounded-md border border-amberx/40 bg-amberx/10 px-4 py-3 text-[14px] leading-relaxed text-steel-200" role="alert">
-                      The form couldn&apos;t send. Email us directly at{" "}
-                      <span className="font-medium text-steel-100">{INBOX}</span>
+                      The form couldn&apos;t send right now. Your details are ready to go by email instead:{" "}
+                      <a href={mailto} className="font-medium text-cyanx-500 underline underline-offset-2 hover:text-cyanx-400">open my email app</a>
+                      , or write to <span className="font-medium text-steel-100">{INBOX}</span>
                       <button type="button" onClick={() => { navigator.clipboard?.writeText(INBOX); setCopied(true); }}
                         className="ml-2 inline-flex items-center gap-1 text-cyanx-500 hover:text-cyanx-400">
                         <Copy size={13} /> {copied ? "Copied" : "Copy"}
