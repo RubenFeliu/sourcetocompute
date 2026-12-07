@@ -9,7 +9,7 @@ export default function Nav() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-ink-700/50 bg-ink-950/70 backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-[1600px] items-center justify-between px-4 md:px-8">
-        <a href="#top" className="flex items-baseline gap-3">
+        <a href="/" className="flex items-baseline gap-3" title="S2C home">
           <span className="font-display text-lg font-bold tracking-tight text-steel-100">
             S<span className="text-cyanx-500">2</span>C
           </span>
@@ -39,8 +39,8 @@ export default function Nav() {
           >
             <Linkedin size={16} />
           </a>
-          <a href="#campus" className="btn-primary !px-4 !py-1.5 text-xs">
-            Explore Campus
+          <a href="/" className="btn-primary !px-4 !py-1.5 text-xs">
+            S2C home
           </a>
         </nav>
 
@@ -54,6 +54,9 @@ export default function Nav() {
       </div>
       {open && (
         <nav className="flex flex-col gap-1 border-t border-ink-700/50 bg-ink-950/95 px-6 py-4 lg:hidden">
+          <a href="/" className="py-2 text-sm font-semibold text-cyanx-500">
+            ← S2C home
+          </a>
           {NAV_ITEMS.map((n) => (
             <a
               key={n.href}

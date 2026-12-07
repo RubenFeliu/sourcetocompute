@@ -12,13 +12,13 @@ const mono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://sourcetocompute.com"),
-  title: "S2C · Source to Compute — Ruben V. Feliu | AI Data Center Power Infrastructure",
+  title: "S2C · Source to Compute — Digital transformation for the grid and the AI power campus",
   description:
-    "Integrated strategy, engineering, controls, cybersecurity, program delivery and operational readiness for next-generation AI infrastructure. From energy source to compute.",
+    "S2C implements ADMS, DERMS, EMS and behind-the-meter power for AI data centers, and builds the GridEpoch AI suite — including GridTuning, which takes a feeder from manual to self-operating.",
   openGraph: {
     title: "S2C · Source to Compute",
     description:
-      "AI data center power infrastructure advisory — from energy source to compute.",
+      "ADMS, DERMS, EMS and behind-the-meter AI data center power — plus the GridEpoch AI suite and GridTuning, the path to the self-operating feeder.",
     url: "https://sourcetocompute.com",
     siteName: "S2C · Source to Compute",
     images: [{ url: "/og-image.png", width: 1200, height: 630 }],
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "S2C · Source to Compute",
     description:
-      "AI data center power infrastructure advisory — from energy source to compute.",
+      "ADMS, DERMS, EMS and behind-the-meter AI data center power — plus the GridEpoch AI suite and GridTuning, the path to the self-operating feeder.",
     images: ["/og-image.png"],
   },
 };

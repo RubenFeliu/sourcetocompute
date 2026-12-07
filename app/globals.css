@@ -59,3 +59,36 @@ body {
     @apply inline-flex items-center gap-2 rounded-md border border-ink-600 bg-ink-900/60 px-5 py-2.5 text-sm font-medium text-steel-200 transition hover:border-cyanx-600 hover:text-cyanx-500;
   }
 }
+
+/* ── Home: living one-line diagrams ─────────────────────────────────────────── */
+html {
+  scroll-padding-top: 72px;
+}
+@keyframes dashflow {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+.flow {
+  stroke-dasharray: 4 14;
+  stroke-linecap: round;
+  animation: dashflow 1.1s linear infinite;
+}
+.flow-rev {
+  animation-direction: reverse;
+}
+@keyframes faultpulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.fault-pulse {
+  animation: faultpulse 0.9s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow, .fault-pulse {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
