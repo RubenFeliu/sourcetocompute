@@ -1,17 +1,22 @@
 import Hero, { HomeNav } from "@/components/home/Hero";
 import { Practice, GridTuning } from "@/components/home/Practice";
 import { GridEpoch, CampusTeaser, Contact } from "@/components/home/Suite";
+import { ContactProvider } from "@/components/home/ContactModal";
+import { Spine } from "@/components/home/Energize";
 
 export default function Home() {
   return (
-    <main>
-      <HomeNav />
-      <Hero />
-      <Practice />
-      <GridTuning />
-      <GridEpoch />
-      <CampusTeaser />
-      <Contact />
-    </main>
+    <ContactProvider>
+      <main className="grain">
+        <HomeNav />
+        <Spine />
+        <Hero />
+        <Practice />
+        <GridTuning />
+        <GridEpoch />
+        <CampusTeaser />
+        <Contact />
+      </main>
+    </ContactProvider>
   );
 }
