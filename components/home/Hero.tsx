@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight, Menu, X } from "lucide-react";
 import FeederSim from "./FeederSim";
@@ -35,9 +34,9 @@ export function HomeNav() {
               {n.label}
             </a>
           ))}
-          <Link href="/campus" className="nav-link text-[13px] text-steel-300 transition hover:text-steel-100">
+          <a href="/campus" className="nav-link text-[13px] text-steel-300 transition hover:text-steel-100">
             3D campus
-          </Link>
+          </a>
           <ContactButton subject="" className="btn-primary !px-4 !py-1.5 text-xs">Talk to us</ContactButton>
         </nav>
         <button className="text-steel-200 lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>
@@ -51,7 +50,7 @@ export function HomeNav() {
               {n.label}
             </a>
           ))}
-          <Link href="/campus" className="py-2 text-sm text-steel-200 hover:text-cyanx-500">3D campus</Link>
+          <a href="/campus" className="py-2 text-sm text-steel-200 hover:text-cyanx-500">3D campus</a>
           <ContactButton subject="" className="py-2 text-left text-sm font-semibold text-cyanx-500">Talk to us</ContactButton>
         </nav>
       )}
