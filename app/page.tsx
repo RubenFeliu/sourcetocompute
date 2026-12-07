@@ -1,6 +1,6 @@
 import Hero, { HomeNav } from "@/components/home/Hero";
 import { Practice, GridTuning } from "@/components/home/Practice";
-import { GridEpoch, CampusTeaser, Contact } from "@/components/home/Suite";
+import { GridEpoch, CampusTeaser, ControlRoomTeaser, Contact } from "@/components/home/Suite";
 import { ContactProvider } from "@/components/home/ContactModal";
 import { Spine } from "@/components/home/Energize";
 
@@ -15,6 +15,7 @@ export default function Home() {
         <GridTuning />
         <GridEpoch />
         <CampusTeaser />
+        <ControlRoomTeaser />
         <Contact />
       </main>
     </ContactProvider>

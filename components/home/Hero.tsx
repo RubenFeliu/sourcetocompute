@@ -13,6 +13,7 @@ const NAV = [
   { label: "GridTuning", href: "#gridtuning" },
   { label: "GridEpoch", href: "#gridepoch" },
   { label: "AI data centers", href: "#btm" },
+  { label: "Control rooms", href: "#control-room" },
 ];
 
 export function HomeNav() {

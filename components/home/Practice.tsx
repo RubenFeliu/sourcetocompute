@@ -87,6 +87,8 @@ const PRACTICE = [
     title: "Energy management and control rooms",
     body: "Generation and transmission control, alarm philosophy and control-room design, for utilities and for private power systems.",
     items: ["EMS and SCADA architecture", "Alarm philosophy and displays", "Control room design", "Operator readiness"],
+    href: "#control-room",
+    cta: "See the control room",
   },
   {
     tag: "BTM",

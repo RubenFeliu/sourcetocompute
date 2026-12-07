@@ -202,6 +202,79 @@ export function CampusTeaser() {
   );
 }
 
+/* ───────────────────────────── Control room design ───────────────────────────── */
+
+/** Plan view of a control room: the wall arc, three consoles and one operator's sightlines. */
+function RoomPlan() {
+  const cy = "#22d3ee", sl = "#5f6b7c", ln = "#28313f", st = "#e8ecf2";
+  const desk = (cx: number, cyy: number, rot: number, on: boolean) => (
+    <g transform={`translate(${cx},${cyy}) rotate(${rot})`}>
+      <path d="M -62 6 A 64 64 0 0 1 62 6 L 44 14 A 46 46 0 0 0 -44 14 Z" fill="#12161d" stroke={on ? cy : sl} strokeWidth={1.6} />
+      {[-52, -26, 0, 26, 52].map((a) => (
+        <rect key={a} x={-13} y={-3} width={26} height={5} rx={1} fill={on ? cy : sl}
+          transform={`rotate(${a}) translate(0,-58)`} />
+      ))}
+      <circle cx={0} cy={26} r={9} fill="none" stroke={on ? st : sl} strokeWidth={1.6} />
+    </g>
+  );
+  return (
+    <svg viewBox="0 0 620 360" className="h-auto w-full" role="img" aria-label="Plan view of a control room with a curved video wall, three consoles and sightlines from the operator">
+      <path d="M 70 78 A 420 420 0 0 1 550 78" fill="none" stroke={cy} strokeWidth={5} />
+      <path d="M 70 78 A 420 420 0 0 1 550 78" fill="none" stroke="#7eeaf8" strokeWidth={5} className="flow" />
+      <text x={310} y={30} textAnchor="middle" className="font-mono" fontSize={10.5} letterSpacing="0.12em" fill={sl}>VIDEO WALL · 12 m</text>
+      {/* sightlines from the center seat */}
+      {[92, 310, 528].map((x) => <line key={x} x1={310} y1={262} x2={x} y2={x === 310 ? 44 : 72} stroke={cy} strokeWidth={1} strokeDasharray="3 6" opacity={0.7} />)}
+      <text x={420} y={150} className="font-mono" fontSize={9.5} letterSpacing="0.08em" fill={cy}>SIGHTLINES</text>
+      {desk(110, 250, -24, false)}
+      {desk(310, 236, 0, true)}
+      {desk(510, 250, 24, false)}
+      <line x1={36} y1={330} x2={584} y2={330} stroke={ln} />
+      <text x={36} y={348} className="font-mono" fontSize={9.5} letterSpacing="0.1em" fill={sl}>PLAN VIEW · NOT TO SCALE</text>
+      <text x={584} y={348} textAnchor="end" className="font-mono" fontSize={9.5} letterSpacing="0.1em" fill={sl}>3 CONSOLES · 7 SCREENS EACH</text>
+    </svg>
+  );
+}
+
+export function ControlRoomTeaser() {
+  return (
+    <section id="control-room" className="relative border-t border-ink-800/60">
+      <div className={`${WRAP} py-20 md:py-28`}>
+        <SectionHead
+          tap="05" tag="Control room design"
+          lines={["Sit in the operator's chair", "before the room is built."]}
+        />
+        <div className="mt-12 grid gap-12 lg:grid-cols-[1.05fr_1fr] lg:items-center">
+          <Online>
+            <Link href="/control-room" aria-label="Open the 3D control room"
+              className="group block rounded-xl border border-ink-700/80 bg-ink-950/70 p-5 transition duration-300 hover:border-cyanx-600/70 hover:shadow-[0_30px_90px_-40px_rgba(34,211,238,0.4)] md:p-8">
+              <RoomPlan />
+            </Link>
+          </Online>
+          <Online delay={0.1}>
+            <p className="max-w-xl text-base leading-relaxed text-steel-300 md:text-lg">
+              We design control rooms for transmission and distribution: the room
+              and console layout, what every screen shows, the video wall, the
+              alarm philosophy behind it. Walk a 3D model and look at each screen
+              the way the operator does.
+            </p>
+            <ul className="mt-7 grid gap-2.5 sm:grid-cols-2">
+              {["Workspace and console layout", "Screen content for each role", "Video wall overview design", "Alarms, and the path to smart alarms"].map((s) => (
+                <li key={s} className="flex items-start gap-2.5 text-[14.5px] text-steel-200">
+                  <span className="mt-[10px] h-px w-4 shrink-0 bg-cyanx-500" /> {s}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/control-room" className="btn-primary">Walk the control room <ArrowRight size={16} /></Link>
+              <ContactButton subject="Control room design" className="btn-ghost">Talk about a control room</ContactButton>
+            </div>
+          </Online>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ─────────────────────────────────── Contact ─────────────────────────────────── */
 
 export function Contact() {
@@ -212,7 +285,7 @@ export function Contact() {
     <section id="contact" className="relative border-t border-ink-800/60">
       <div className={`${WRAP} pb-10 pt-20 md:pt-28`}>
         <SectionHead
-          tap="05" tag="Contact"
+          tap="06" tag="Contact"
           lines={["Start with one feeder.", <span key="c" className="text-steel-400">Or one campus.</span>]}
         />
         <Online className="mt-10 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
@@ -241,7 +314,7 @@ export function Contact() {
             <div className={`${cell} border-b border-r md:border-b-0`}><span className={k}>Sheets</span>
               <span className={`${v} flex flex-wrap gap-x-3`}>
                 <a href="#practice" className="hover:text-cyanx-500">01</a><a href="#gridtuning" className="hover:text-cyanx-500">02</a>
-                <a href="#gridepoch" className="hover:text-cyanx-500">03</a><a href="#btm" className="hover:text-cyanx-500">04</a>
+                <a href="#gridepoch" className="hover:text-cyanx-500">03</a><a href="#btm" className="hover:text-cyanx-500">04</a><a href="#control-room" className="hover:text-cyanx-500">05</a>
                 <Link href="/campus" className="hover:text-cyanx-500">3D</Link>
               </span>
             </div>
