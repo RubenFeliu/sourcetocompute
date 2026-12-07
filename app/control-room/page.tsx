@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
-import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, MousePointerClick } from "lucide-react";
 import { ContactButton, ContactProvider } from "@/components/home/ContactModal";
@@ -92,12 +91,12 @@ export default function ControlRoomPage() {
       <main className="grain">
         <header className="fixed inset-x-0 top-0 z-50 border-b border-ink-700/50 bg-ink-950/75 backdrop-blur-md">
           <div className="mx-auto flex h-14 max-w-[1500px] items-center justify-between px-4 md:px-8">
-            <Link href="/" className="flex items-baseline gap-3" title="S2C home">
+            <a href="/" className="flex items-baseline gap-3" title="S2C home">
               <span className="font-display text-lg font-bold tracking-tight text-steel-100">S<span className="text-cyanx-500">2</span>C</span>
               <span className="hidden font-mono text-[10px] uppercase tracking-wider2 text-steel-400 sm:inline">Control room design</span>
-            </Link>
+            </a>
             <div className="flex items-center gap-5">
-              <Link href="/" className="hidden items-center gap-1.5 text-[13px] text-steel-300 transition hover:text-steel-100 sm:flex"><ArrowLeft size={14} /> S2C home</Link>
+              <a href="/" className="hidden items-center gap-1.5 text-[13px] text-steel-300 transition hover:text-steel-100 sm:flex"><ArrowLeft size={14} /> S2C home</a>
               <ContactButton subject="Control room design" className="btn-primary !px-4 !py-1.5 text-xs">Design my control room</ContactButton>
             </div>
           </div>
@@ -189,7 +188,7 @@ export default function ControlRoomPage() {
             </div>
             <Online className="mt-12 flex flex-wrap items-center gap-3">
               <ContactButton subject="Control room design">Talk about your control room</ContactButton>
-              <Link href="/" className="btn-ghost">Back to S2C <ArrowRight size={15} /></Link>
+              <a href="/" className="btn-ghost">Back to S2C <ArrowRight size={15} /></a>
               <p className="w-full pt-3 font-mono text-[10px] uppercase tracking-wider2 text-steel-400/70">
                 The room and every screen on this page are a conceptual model with simulated data
               </p>

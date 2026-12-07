@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Linkedin, Mail } from "lucide-react";
 import { Online, SectionHead, WRAP } from "./Energize";
@@ -179,22 +178,22 @@ export function CampusTeaser() {
               ))}
             </ul>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/campus" className="btn-primary">
+              <a href="/campus" className="btn-primary">
                 Open the 3D campus <ArrowRight size={16} />
-              </Link>
+              </a>
               <ContactButton subject="Behind-the-meter AI data center" className="btn-ghost">Talk about a campus</ContactButton>
             </div>
           </Online>
 
           <Online delay={0.1}>
-            <Link href="/campus" aria-label="Open the 3D campus digital twin"
+            <a href="/campus" aria-label="Open the 3D campus digital twin"
               className="group block rounded-xl border border-ink-700/80 bg-ink-950/70 p-5 transition duration-300 hover:border-cyanx-600/70 hover:shadow-[0_30px_90px_-40px_rgba(34,211,238,0.4)] md:p-8">
               <CampusOneLine />
               <p className="mt-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-wider2 text-steel-400/70">
                 <span>Conceptual campus · the 3D twin runs seven operating scenarios</span>
                 <ArrowUpRight size={14} className="text-cyanx-500 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </p>
-            </Link>
+            </a>
           </Online>
         </div>
       </div>
@@ -245,10 +244,10 @@ export function ControlRoomTeaser() {
         />
         <div className="mt-12 grid gap-12 lg:grid-cols-[1.05fr_1fr] lg:items-center">
           <Online>
-            <Link href="/control-room" aria-label="Open the 3D control room"
+            <a href="/control-room" aria-label="Open the 3D control room"
               className="group block rounded-xl border border-ink-700/80 bg-ink-950/70 p-5 transition duration-300 hover:border-cyanx-600/70 hover:shadow-[0_30px_90px_-40px_rgba(34,211,238,0.4)] md:p-8">
               <RoomPlan />
-            </Link>
+            </a>
           </Online>
           <Online delay={0.1}>
             <p className="max-w-xl text-base leading-relaxed text-steel-300 md:text-lg">
@@ -265,7 +264,7 @@ export function ControlRoomTeaser() {
               ))}
             </ul>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/control-room" className="btn-primary">Walk the control room <ArrowRight size={16} /></Link>
+              <a href="/control-room" className="btn-primary">Walk the control room <ArrowRight size={16} /></a>
               <ContactButton subject="Control room design" className="btn-ghost">Talk about a control room</ContactButton>
             </div>
           </Online>
@@ -315,7 +314,7 @@ export function Contact() {
               <span className={`${v} flex flex-wrap gap-x-3`}>
                 <a href="#practice" className="hover:text-cyanx-500">01</a><a href="#gridtuning" className="hover:text-cyanx-500">02</a>
                 <a href="#gridepoch" className="hover:text-cyanx-500">03</a><a href="#btm" className="hover:text-cyanx-500">04</a><a href="#control-room" className="hover:text-cyanx-500">05</a>
-                <Link href="/campus" className="hover:text-cyanx-500">3D</Link>
+                <a href="/campus" className="hover:text-cyanx-500">3D</a>
               </span>
             </div>
             <div className={`${cell} border-b md:border-b-0 md:border-r`}><span className={k}>Reference</span>
