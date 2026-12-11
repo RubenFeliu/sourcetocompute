@@ -73,8 +73,8 @@ const PRACTICE = [
   {
     tag: "ADMS",
     title: "Advanced distribution management",
-    body: "From network model build to go-live: SCADA, DMS and OMS integration, switching, FLISR and Volt-VAR optimization, configured, tested and tuned until operators trust them.",
-    items: ["Network model build and validation", "FLISR and VVO configuration", "FAT, SAT and cutover", "Simulator-based operator training"],
+    body: "From network model build to go-live: SCADA, DMS and OMS integration, switching, FLISR and Volt-VAR optimization, configured, tested and tuned until operators trust them. Already running a legacy DMS or OMS? We plan and run the migration.",
+    items: ["Network model build and validation", "FLISR and VVO configuration", "Legacy DMS and OMS migration", "Commissioning plan, FAT, SAT and cutover", "Simulator-based operator training"],
   },
   {
     tag: "DERMS",
@@ -85,8 +85,8 @@ const PRACTICE = [
   {
     tag: "EMS · SCADA",
     title: "Energy management and control rooms",
-    body: "Generation and transmission control, alarm philosophy and control-room design, for utilities and for private power systems.",
-    items: ["EMS and SCADA architecture", "Alarm philosophy and displays", "Control room design", "Operator readiness"],
+    body: "Generation and transmission control, alarm philosophy and control-room design, for utilities and for private power systems. Control rooms are designed to meet NERC CIP from the first drawing: security perimeters, access control and backup control center. Moving from an old EMS or SCADA? We plan and run the migration and the commissioning.",
+    items: ["EMS and SCADA architecture", "Control room design to NERC CIP", "EMS and SCADA migration", "Commissioning plan and cutover", "Alarm philosophy and displays", "Operator readiness"],
     href: "#control-room",
     cta: "See the control room",
   },
@@ -94,7 +94,7 @@ const PRACTICE = [
     tag: "BTM",
     title: "Behind-the-meter AI data centers",
     body: "A gigawatt campus is a small utility with one demanding customer. We commission it that way: controls, islanding, interconnection and protection.",
-    items: ["EMS and controls philosophy", "Islanding and interconnection studies", "Protection coordination", "Commissioning"],
+    items: ["EMS and controls philosophy", "Islanding and interconnection studies", "Protection coordination", "Commissioning plan and execution"],
     href: "#btm",
     cta: "See the campus",
   },

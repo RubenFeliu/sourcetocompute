@@ -251,13 +251,14 @@ export function ControlRoomTeaser() {
           </Online>
           <Online delay={0.1}>
             <p className="max-w-xl text-base leading-relaxed text-steel-300 md:text-lg">
-              We design control rooms for transmission and distribution: the room
-              and console layout, what every screen shows, the video wall, the
-              alarm philosophy behind it. Walk a 3D model and look at each screen
-              the way the operator does.
+              We design control rooms for transmission and distribution to meet
+              NERC CIP: the room and console layout, what every screen shows, the
+              video wall and the alarm philosophy behind it. Then we plan the
+              migration from the old room and systems, and the commissioning.
+              Walk a 3D model and look at each screen the way the operator does.
             </p>
             <ul className="mt-7 grid gap-2.5 sm:grid-cols-2">
-              {["Workspace and console layout", "Screen content for each role", "Video wall overview design", "Alarms, and the path to smart alarms"].map((s) => (
+              {["Workspace and console layout", "NERC CIP compliance by design", "Migration from the legacy room and systems", "Commissioning plan and cutover", "Screen content for each role", "Alarms, and the path to smart alarms"].map((s) => (
                 <li key={s} className="flex items-start gap-2.5 text-[14.5px] text-steel-200">
                   <span className="mt-[10px] h-px w-4 shrink-0 bg-cyanx-500" /> {s}
                 </li>

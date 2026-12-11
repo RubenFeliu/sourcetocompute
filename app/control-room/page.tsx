@@ -21,7 +21,7 @@ const RoomCanvas = dynamic(() => import("@/components/room/RoomCanvas"), {
 const STOPS: { id: StopId; name: string; kind: string; shows: string; s2c: string[] }[] = [
   { id: "room", name: "The room", kind: "Workspace layout",
     shows: "Three consoles on an arc, every seat with a clear sightline to the video wall. Indirect ceiling light keeps glare off the screens.",
-    s2c: ["Console count, spacing and adjacency for your desks and shifts", "Sightline and viewing-distance studies for the wall", "Ergonomics to ISO 11064, lighting and acoustics", "Room layout drawings your architect and console vendor can build from"] },
+    s2c: ["Console count, spacing and adjacency for your desks and shifts", "Sightline and viewing-distance studies for the wall", "Ergonomics to ISO 11064, lighting and acoustics", "Physical security perimeter and access control to NERC CIP-006", "Room layout drawings your architect and console vendor can build from"] },
   { id: "seat", name: "Operator seat", kind: "Workstation design",
     shows: "What one operator sees: five working screens within a head turn, two overview screens above, comms on the left, one keyboard for everything.",
     s2c: ["Which application lives on which screen, and why", "Reach zones, monitor heights and sit-stand ranges", "Separate layouts for distribution, transmission and supervisor desks"] },
@@ -51,7 +51,7 @@ const STOPS: { id: StopId; name: string; kind: string; shows: string; s2c: strin
     s2c: ["Dispatch-comms requirements and vendor evaluation", "Hotline and ringdown plans between control centers", "Voice recording and backup-center failover"] },
   { id: "kvm", name: "Multi-system keyboard", kind: "KVM",
     shows: "One keyboard and mouse that move across every screen and system, with keys that light per source. The operator never swaps keyboards.",
-    s2c: ["KVM architecture and specification", "Separation between OT and corporate networks at the desk", "Screen presets per role and per emergency mode"] },
+    s2c: ["KVM architecture and specification", "Electronic security perimeter at the desk: OT and corporate networks kept apart to NERC CIP-005", "Screen presets per role and per emergency mode"] },
   { id: "wall", name: "Video wall", kind: "Shared overview",
     shows: "The network overview everyone shares: substations and feeders in distribution, the bus-and-line overview in transmission, with time, frequency and weather on the left.",
     s2c: ["What belongs on the wall and what belongs on a desk", "Overview one-line design for transmission and distribution", "Wall size, pixel pitch and viewing distance"] },
@@ -59,10 +59,13 @@ const STOPS: { id: StopId; name: string; kind: string; shows: string; s2c: strin
 
 const DELIVER = [
   ["Workspace layout", "Room, console and wall layouts with sightline studies, drawn for your architect and furniture vendor."],
+  ["NERC CIP compliance by design", "Physical and electronic security perimeters, access control, logging and the backup control center designed in from the first drawing, with the evidence auditors ask for (CIP-002 to CIP-014)."],
+  ["Migration from the old room", "A phased move from the legacy EMS, SCADA, DMS or OMS and the existing room: parallel operation, data and display conversion, and a cutover with a tested rollback."],
+  ["Commissioning plan", "FAT, SAT, point-to-point and end-to-end testing, cutover sequence and acceptance criteria, written before the first console is installed."],
   ["Screen content design", "What every screen shows for each operating role, from the alarm list to the video wall."],
   ["Alarm philosophy", "Rationalized alarms, priorities and rate targets, and a path to smart alarms."],
   ["Technology specification", "Consoles, video wall, KVM and dispatch comms, specified vendor-neutral and evaluated with you."],
-  ["Backup control center", "Failover design so the second room can take over without a scramble."],
+  ["Backup control center", "Failover design so the second room can take over without a scramble, and meets the NERC EOP-008 backup control requirements."],
   ["Operator readiness", "Simulator scenarios and training so the first shift in the new room is routine."],
 ];
 
