@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, Copy, Send, X } from "lucide-react";
+import { Check, Send, X } from "lucide-react";
 
 const INBOX = "ruben@sourcetocompute.com";
 const ENDPOINT = `https://formsubmit.co/ajax/${INBOX}`;
@@ -20,7 +20,6 @@ export function ContactProvider({ children }: { children: React.ReactNode }) {
   const [shown, setShown] = useState(false);
   const [subject, setSubject] = useState("");
   const [state, setState] = useState<State>("idle");
-  const [copied, setCopied] = useState(false);
   const [mailto, setMailto] = useState(`mailto:${INBOX}`);
   const first = useRef<HTMLInputElement>(null);
   const opener = useRef<HTMLElement | null>(null);
@@ -143,16 +142,12 @@ export function ContactProvider({ children }: { children: React.ReactNode }) {
                     <div className="mt-4 rounded-md border border-amberx/40 bg-amberx/10 px-4 py-3 text-[14px] leading-relaxed text-steel-200" role="alert">
                       The form couldn&apos;t send right now. Your details are ready to go by email instead:{" "}
                       <a href={mailto} className="font-medium text-cyanx-500 underline underline-offset-2 hover:text-cyanx-400">open my email app</a>
-                      , or write to <span className="font-medium text-steel-100">{INBOX}</span>
-                      <button type="button" onClick={() => { navigator.clipboard?.writeText(INBOX); setCopied(true); }}
-                        className="ml-2 inline-flex items-center gap-1 text-cyanx-500 hover:text-cyanx-400">
-                        <Copy size={13} /> {copied ? "Copied" : "Copy"}
-                      </button>
+                      .
                     </div>
                   )}
 
                   <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-                    <p className="text-[12px] text-steel-400">Or write to {INBOX}</p>
+                    <p className="text-[12px] text-steel-400">We reply within one business day.</p>
                     <button type="submit" disabled={state === "sending"} className="btn-primary disabled:opacity-60">
                       <Send size={15} /> {state === "sending" ? "Sending…" : "Send request"}
                     </button>

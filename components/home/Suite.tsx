@@ -295,7 +295,7 @@ export function Contact() {
           </p>
           <div className="flex flex-wrap gap-3">
             <ContactButton subject=""><Mail size={15} /> Send us a request</ContactButton>
-            <a href="https://www.linkedin.com/in/rubenfeliu" target="_blank" rel="noopener noreferrer" className="btn-ghost">
+            <a href="https://www.linkedin.com/company/sourcetocompute" target="_blank" rel="noopener noreferrer" className="btn-ghost">
               <Linkedin size={15} /> LinkedIn
             </a>
           </div>
