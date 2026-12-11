@@ -58,6 +58,18 @@ function Glyph({ kind }: { kind: string }) {
           ))}
         </svg>
       );
+    case "ECC":
+      return (
+        <svg {...common}>
+          <rect x={4} y={14} width={34} height={28} rx={4} fill="none" stroke={CY} strokeWidth={2} />
+          <rect x={112} y={14} width={34} height={28} rx={4} fill="none" stroke={CY} strokeWidth={2} />
+          <text x={21} y={32} textAnchor="middle" className="font-mono" fontSize={10} fill={CY}>A</text>
+          <text x={129} y={32} textAnchor="middle" className="font-mono" fontSize={10} fill={CY}>B</text>
+          <line x1={40} y1={28} x2={110} y2={28} stroke={CY} strokeWidth={2} />
+          <line x1={40} y1={28} x2={110} y2={28} stroke={BR} strokeWidth={2} className="flow" />
+          <text x={75} y={20} textAnchor="middle" className="font-mono" fontSize={9} fill={SL}>AGC · ITS</text>
+        </svg>
+      );
     default:
       return (
         <svg {...common}>
@@ -87,6 +99,14 @@ const PRACTICE = [
     title: "Energy management and control rooms",
     body: "Generation and transmission control, alarm philosophy and control-room design, for utilities and for private power systems. Control rooms are designed to meet NERC CIP from the first drawing: security perimeters, access control and backup control center. Moving from an old EMS or SCADA? We plan and run the migration and the commissioning.",
     items: ["EMS and SCADA architecture", "Control room design to NERC CIP", "EMS and SCADA migration", "Commissioning plan and cutover", "Alarm philosophy and displays", "Operator readiness"],
+    href: "#control-room",
+    cta: "See the control room",
+  },
+  {
+    tag: "ECC",
+    title: "Energy control center",
+    body: "The transmission and generation control center: SCADA and telemetry, one-line diagrams, automatic generation control, interchange scheduling, alarms and power flow. When it is time to replace it, we evaluate the migration across vendors, not just the incumbent's upgrade path.",
+    items: ["One-line diagrams", "Digital and analog telemetry", "SCADA", "Automatic Generation Control (AGC)", "Interchange Transaction Scheduler (ITS)", "Alarm application", "Power flow", "ECC migration and vendor evaluation"],
     href: "#control-room",
     cta: "See the control room",
   },
